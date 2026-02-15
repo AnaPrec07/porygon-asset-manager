@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investment Signals from Congress Trades</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e1f2f 0%, #151622 100%);
+            color: #f1f3f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #1a1b2c;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            padding: 70px 0 40px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #b2b6c8;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: #23243a;
+            border: none;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            margin-bottom: 25px;
+        }
+
+        .card-header {
+            background: transparent;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-weight: 600;
+            color: #c7cadb;
+        }
+
+        .table {
+            color: #e2e4ec;
+        }
+
+        .table thead th {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .table-header-small {
+            font-weight: normal;
+            font-size: 0.80rem;
+            text-transform: none;
+        }
+
+        .section-title {
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #c7cadb;
+        }
+
+        .footer {
+            margin-top: 60px;
+            padding: 30px 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .btn-success {
+            border-radius: 30px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-md navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="#">Porygon Investment Signals</a>
+    </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <h1>Investment Signals from Congress Trades</h1>
+        <p>
+            This website reports on congressional trading activity to help retail investors identify attractive assets. 
+            The below analysis pools together trades disclosed by U.S. Congress members in the last three years and informs on top
+            tickers with a positive net transactional balance to date (transactional balance = amount purchased - amount sold 
+            across all trades across all congress members). The report below excludes derivatives and assets with no information available via Yahoo Finance.
+        </p>
+    </div>
+</section>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+
+
+    <!-- DASHBOARD SECTION -->
+    <h3 class="section-title mt-5">Distribution Across Products</h3>
+
+    <div class="row">
+        <div class="col-lg-7">
+            <!-- Stock Distribution -->
+            <div class="card">
+                <div class="card-header">Stocks</div>
+                <div class="card-body p-0">
+                    <ul class="nav nav-tabs px-3 pt-3" id="holdingsTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="stock-top-holdings-tab" data-toggle="tab" href="#stock-top-holdings" role="tab">Top Stocks</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="stock-industries-tab" data-toggle="tab" href="#stock-industries" role="tab">Top Stock Industries</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3">
+                        <div class="tab-pane fade show active" id="stock-top-holdings" role="tabpanel">
+                            <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                                <table class="table table-borderless table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="table-header-small">Ticker Name</th>
+                                            <th class="table-header-small">Trx Balance</th>
+                                            <th class="table-header-small">Sector</th>
+                                            <th class="table-header-small">Industry</th>
+                                            <th class="table-header-small">Market Cap</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for holding in stock_top_holdings %}
+                                        <tr>
+                                            <td>{{ holding.ticker }}</td>
+                                            <td>{{ holding.transaction_balance_formatted }}</td>
+                                            <td>{{ holding.sector }}</td>
+                                            <td>{{ holding.industry }}</td>
+                                            <td>{{ holding.market_cap_category }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="stock-industries" role="tabpanel">
+                            <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                                <table class="table table-borderless table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="table-header-small">Industry</th>
+                                            <th class="table-header-small">Trx Balance</th>
+                                            <th class="table-header-small">Sector</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for holding in stock_industries %}
+                                        <tr>
+                                            <td>{{ holding.industry }}</td>
+                                            <td>{{ holding.transaction_balance_formatted }}</td>
+                                            <td>{{ holding.sector }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <!-- Holdings Comparison -->
+            <div class="card">
+                <div class="card-header">Funds</div>
+                <div class="card-body p-0">
+                    <ul class="nav nav-tabs px-3 pt-3" id="holdingsTabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="etf-holdings-tab" data-toggle="tab" href="#etf-holdings" role="tab">Top ETF</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" id="mfs-holdings-tab" data-toggle="tab" href="#mfs-holdings" role="tab">Top Mutual Funds</a>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3">
+                        <div class="tab-pane fade show active" id="etf-holdings" role="tabpanel">
+                            <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                                <table class="table table-borderless table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="table-header-small">Ticker Name</th>
+                                            <th class="table-header-small">Trx Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for holding in etf_holdings %}
+                                        <tr>
+                                            <td>{{ holding.ticker }}</td>
+                                            <td>{{ holding.transaction_balance_formatted }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="mfs-holdings" role="tabpanel">
+                            <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                                <table class="table table-borderless table-hover mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th class="table-header-small">Ticker Name</th>
+                                            <th class="table-header-small">Trx Balance</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for holding in mfs_holdings %}
+                                        <tr>
+                                            <td>{{ holding.ticker }}</td>
+                                            <td>{{ holding.transaction_balance_formatted }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    <h5 class="section-title" style="margin-bottom:10px;">Project Parameters</h5>
+    <ul style="list-style-type: disc; text-align:left; display:inline-block; margin:0 auto;">
+        <li><b>Data Sources:</b> Quiver Quantiative API and Yahoo Finance.</li>
+        <li><b>Intended Audience:</b> Retail investors focusing on a "buy and hold" strategy.</li>
+        <li>Nuggets of wisdom by Kevin O'learly (from Shark Tank) for retail investors:
+            <ul style="list-style-type: circle;">
+                <li>Avoid having more than <b>5%</b> of your investments in any single ticker</li>
+                <li>Avoid more than <b>20%</b> exposure in any sector</li>
+                <li>Diversify across geographical markets.</li>
+            </ul>
+        </li>
+    </ul>
+    <p class="small text-muted mt-3" style="color:#ffffff">
+        Note that this page has educational purposes only. It does not constitute real financial advice.<br>
+        &copy; 2026 Congress Trades Investment Signals. Built for educational and informational purposes only.
+    </p>
+</div>
+
+<!-- Scripts -->
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

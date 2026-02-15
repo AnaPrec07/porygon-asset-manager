@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Portfolio Analysis | Flask Market Intelligence</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap 4 CDN -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #23243a 0%, #18192b 100%);
+      color: #f5f6fa;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+    }
+    .navbar {
+      background: linear-gradient(90deg, #23243a 60%, #2b2c47 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .navbar-brand {
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 1.4rem;
+    }
+    .container {
+      max-width: 1200px;
+    }
+    h2, h3 {
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #b2b6c8;
+      letter-spacing: 0.5px;
+    }
+    .card {
+      border-radius: 16px;
+      box-shadow: 0 4px 24px 0 rgba(30,34,47,0.12);
+      border: none;
+      transition: box-shadow 0.2s;
+      margin-bottom: 2rem;
+    }
+    .card:hover {
+      box-shadow: 0 8px 32px 0 rgba(30,34,47,0.18);
+    }
+    .card-header {
+      background: transparent;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+    .table th, .table td {
+      vertical-align: middle;
+      border-top: none;
+      color: #f5f6fa;
+      background: transparent;
+    }
+    .table thead th {
+      background: rgba(30,34,47,0.95);
+      color: #b2b6c8;
+      font-weight: 600;
+      border-bottom: 1px solid #35364a;
+    }
+    .table tbody tr:hover {
+      background: rgba(255,255,255,0.04);
+      transition: background 0.2s;
+    }
+    .nav-tabs .nav-link {
+      color: #b2b6c8;
+      background: none;
+      border: none;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 0;
+      margin-right: 1rem;
+    }
+    .nav-tabs .nav-link.active {
+      color: #3ecf8e;
+      border-bottom: 2px solid #3ecf8e;
+      background: none;
+    }
+    .btn-success {
+      background: linear-gradient(90deg, #3ecf8e 0%, #1fa97c 100%);
+      border: none;
+      font-weight: 600;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px 0 rgba(62,207,142,0.12);
+      transition: background 0.2s, box-shadow 0.2s;
+    }
+    .btn-success:hover {
+      background: linear-gradient(90deg, #1fa97c 0%, #3ecf8e 100%);
+      box-shadow: 0 4px 16px 0 rgba(62,207,142,0.18);
+    }
+    ul {
+      padding-left: 22px;
+    }
+    .lead {
+      color: #b2b6c8;
+      font-size: 1.1rem;
+    }
+    .shadow {
+      box-shadow: 0 4px 24px 0 rgba(30,34,47,0.10) !important;
+    }
+    .mb-3, .mb-4 {
+      margin-bottom: 1.5rem !important;
+    }
+    @media (max-width: 991.98px) {
+      .container {
+        max-width: 100%;
+      }
+      .row {
+        margin: 0;
+      }
+      .card {
+        margin-bottom: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-md navbar-dark shadow-sm">
+    <a class="navbar-brand" href="#">Flask Market Intelligence</a>
+  </nav>
+
+  <div class="container mt-4">
+
+    <!-- INVESTMENT PHILOSOPHY SECTION -->
+    <div class="card bg-dark text-white shadow">
+      <div class="card-body">
+        <h2 class="card-title">Investment Philosophy</h2>
+        <p class="lead">
+          This portfolio analysis engine follows three core principles:
+        </p>
+        <ul>
+          <li>Diversification across sectors and asset classes</li>
+          <li>Risk balancing based on exposure concentration</li>
+          <li>Market signal alignment using congressional trading data (Quiver Quant)</li>
+        </ul>
+        <p class="mb-0">
+          If your portfolio is overexposed in one sector, we suggest rebalancing
+          toward sectors where institutional and congressional activity indicates accumulation.
+        </p>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="row">
+      <!-- LEFT SIDE – YOUR ANALYSIS -->
+      <div class="col-lg-7 col-md-12">
+        <div class="section-title">Your Portfolio Analysis</div>
+
+        <!-- Sector Distribution -->
+        <div class="card bg-secondary text-white shadow">
+          <div class="card-header">
+            Sector Distribution
+          </div>
+          <div class="card-body p-0">
+            <table class="table table-hover table-borderless mb-0">
+              <thead>
+                <tr>
+                  <th>Sector</th>
+                  <th>Your Position in ETFs (%)</th>
+                  <th>Congress Position in ETFs (%)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for sector in sectors %}
+                <tr>
+                  <td>{{ sector.sector }}</td>
+                  <td>{{ sector.position_string }}</td>
+                  <td>{{ sector.position_congress_etfs }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- END LEFT SIDE -->
+
+      <!-- RIGHT SIDE – CONGRESSIONAL RECOMMENDATIONS & HOLDINGS -->
+      <div class="col-lg-5 col-md-12">
+        <div class="section-title">Congressional Market Signals</div>
+        <!-- Top Holdings with Tabs -->
+        <div class="card bg-secondary text-white shadow">
+          <div class="card-header">
+            <ul class="nav nav-tabs card-header-tabs" id="holdingsTabs" role="tablist">
+              <li class="nav-item">
+                <a class="nav-link active" id="your-holdings-tab" data-toggle="tab" href="#your-holdings" role="tab" aria-controls="your-holdings" aria-selected="true">Your Holdings</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" id="congress-holdings-tab" data-toggle="tab" href="#congress-holdings" role="tab" aria-controls="congress-holdings" aria-selected="false">Congress Holdings</a>
+              </li>
+            </ul>
+          </div>
+          <div class="card-body p-0">
+            <div class="tab-content" id="holdingsTabsContent">
+              <div class="tab-pane fade show active" id="your-holdings" role="tabpanel" aria-labelledby="your-holdings-tab">
+                <table class="table table-hover table-borderless mb-0">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Your Position in ETFs (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for holding in holdings %}
+                    <tr>
+                      <td>{{ holding.Name }}</td>
+                      <td>{{ holding.holding_percent }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+              <div class="tab-pane fade" id="congress-holdings" role="tabpanel" aria-labelledby="congress-holdings-tab">
+                <table class="table table-hover table-borderless mb-0">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Congress Position in ETFs (%)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for holding in congress_etf_holdings %}
+                    <tr>
+                      <td>{{ holding.Name }}</td>
+                      <td>{{ holding.holding_percent }}</td>
+                    </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Congressional Recommendations -->
+        <div class="card bg-dark text-white shadow">
+          <div class="card-body">
+            <h5 class="card-title">Rebalancing Recommendations</h5>
+            <p>
+              Based on current congressional trading activity:
+            </p>
+            <ul>
+              {% for recommendation in recommendations %}
+              <li>
+                Increase exposure to <strong>{{ recommendation.sector }}</strong> –
+                High congressional accumulation detected.
+              </li>
+              {% endfor %}
+            </ul>
+            <hr class="bg-light">
+            <p class="small text-muted">
+              Data powered by Quiver Quant. Recommendations are informational only
+              and not financial advice.
+            </p>
+            <button class="btn btn-success btn-block mt-3">
+              View Detailed Trade Data
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- END RIGHT SIDE -->
+    </div>
+    <!-- END MAIN CONTENT GRID -->
+  </div>
+  <!-- Bootstrap JS for tabs functionality -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
