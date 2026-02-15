@@ -1,0 +1,11 @@
+yfinance
+flask
+quiverquant
+python-dotenv
+google-api-core
+google-auth
+pyyaml
+google-cloud-secret-manager
+google-cloud-bigquery
+pyarrow
+db-dtypes
