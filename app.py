@@ -64,3 +64,6 @@ def landing_page():
 def update_congress_trades_fct():
     run_congress_trades_fct()
     return None
+
+if __name__ =="__main__":
+    app.run(host="0.0.0.0", port="8080")
