@@ -1,0 +1,2 @@
+# Intentionally empty: the Lambda uses only the standard library plus boto3,
+# which is already included in the AWS Lambda Python runtime.

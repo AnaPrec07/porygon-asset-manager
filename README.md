@@ -90,3 +90,5 @@ MIT License. See LICENSE file for details.
 
 ## Contact
 For questions or support, contact [AnaPrec07](https://github.com/AnaPrec07).
+## Finance Dashboard
+A separate personal-finance dashboard (Databricks + AWS + Bedrock AI) lives in [`finance_dashboard/`](finance_dashboard/README.md).
